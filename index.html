@@ -2557,8 +2557,8 @@ main { padding-top: 8px !important; }
           item.salesCv = meta.sumSalesCvAll;
           item.salesLyDp = meta.sumSalesLyDpAll;
           item.salesLyCv = meta.sumSalesLyCvAll;
-          item.targetDp = meta.sumTargetDp * prorataFactor;
-          item.targetCv = meta.sumTargetCv * prorataFactor;
+          item.targetDp = meta.sumTargetDp;
+          item.targetCv = meta.sumTargetCv;
         });
       } else {
         const tyRows = validDatedRows.filter(r => {
