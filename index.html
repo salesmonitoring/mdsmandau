@@ -2470,11 +2470,13 @@ main { padding-top: 8px !important; }
     }
 
     function calcProrataFactor(fromISO, toISO) {
-      const d1 = parseTgl(fromISO);
-      const d2 = parseTgl(toISO);
-      if (!d1 || !d2 || d1 > d2) return 1;
-      return 1;
-    }
+  const d1 = parseTgl(fromISO);
+  const d2 = parseTgl(toISO);
+  if (!d1 || !d2 || d1 > d2) return 1;
+  const daysInMonth = new Date(d1.getFullYear(), d1.getMonth() + 1, 0).getDate();
+  const selectedDays = Math.floor((d2 - d1) / 86400000) + 1;
+  return selectedDays / daysInMonth;
+}
 
     function calculateSpvRowsForRange(rows, fromISO, toISO) {
       const lyFromISO = shiftIsoYear(fromISO, -1);
