@@ -2593,8 +2593,8 @@ main { padding-top: 8px !important; }
           const distinctDates = new Set((meta.rows || []).map(r => r.isoDate || r.tanggal)).size || 1;
           const annualTargetDp = meta.sumTargetDp / distinctDates;
           const annualTargetCv = meta.sumTargetCv / distinctDates;
-          item.targetDp = annualTargetDp * prorataFactor;
-          item.targetCv = annualTargetCv * prorataFactor;
+          item.targetDp = annualTargetDp;
+          item.targetCv = annualTargetCv;
         });
       }
 
