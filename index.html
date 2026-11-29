@@ -2837,9 +2837,9 @@ function parseShopntalk(matrix) {
             legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11, weight: '600' } } },
             label: c => c.dataset.label === 'Kontribusi %' ? c.dataset.label + ': ' + c.parsed.y.toFixed(1) + '%' : c.dataset.label + ': Rp ' + (c.parsed.y / 1000000).toFixed(0) + ' jt',
           },
-          datalabels: { formatter: (v, c) => { if (c.dataset.label === 'Kontribusi %') return v.toFixed(1) + '%'; return Math.round(v / 1000000); }, color: '#111827', anchor: 'end', align: 'top', font: { weight: 'bold', size: 10 } },
+          datalabels: { formatter: (v, c) => { if (c.dataset.label === 'Kontribusi %') return v.toFixed(1) + '%'; return Math.round(v); }, color: '#111827', anchor: 'end', align: 'top', font: { weight: 'bold', size: 10 } },
           scales: {
-            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 11 }, callback: v => 'Rp ' + (v / 1000000).toFixed(0) + 'jt' } },
+            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 11 }, callback: v => 'Rp ' + v + 'jt'
             y1: { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { callback: v => v + '%' } },
             x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
           }
@@ -2870,7 +2870,8 @@ function parseShopntalk(matrix) {
           cutout: '72%',
           plugins: {
             legend: { display: false },
-            tooltip: { enabled: false }
+            tooltip: { enabled: false },
+            datalabels: { display: false },
           }
         }
       });
@@ -2899,7 +2900,8 @@ function parseShopntalk(matrix) {
           cutout: '72%',
           plugins: {
             legend: { display: false },
-            tooltip: { enabled: false }
+            tooltip: { enabled: false },
+            datalabels: { display: false },
           }
         }
       });
