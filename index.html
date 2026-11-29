@@ -1929,7 +1929,7 @@ function parseShopntalk(matrix) {
       const labels = topSales.map(r => r.brand);
       const values = topSales.map(r => r.sales);
       STATE.charts.brandTop10 = new Chart(ctx, {
-        type: 'doughnut',
+        type: 'bar',
         data: {
           labels,
           datasets: [{
@@ -1940,16 +1940,26 @@ function parseShopntalk(matrix) {
           }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '55%',
-          plugins: {
-            legend: { display: true, position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, color: '#0F172A' } },
-            datalabels: { display: false },
-            tooltip: { callbacks: { label: c => ' ' + formatRupiah(c.raw) } }
-          }
-        }
-      });
+  indexAxis: 'y',
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    datalabels: {
+      display: true,
+      color: '#111827',
+      anchor: 'end',
+      align: 'end',
+      font: { weight: 'bold', size: 11 },
+      formatter: (v) => formatRupiah(v)
+    },
+    tooltip: { callbacks: { label: (c) => ' ' + c.label + ': ' + formatRupiah(c.parsed.x) } }
+  },
+  scales: {
+    x: { ticks: { callback: (v) => formatRupiah(v) } },
+    y: { ticks: { font: { size: 11 } } }
+  }
+});
 
       const canvas2 = document.getElementById('chartBrandAging');
       const old2 = Chart.getChart(canvas2);
