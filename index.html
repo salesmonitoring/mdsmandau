@@ -2841,7 +2841,7 @@ function parseShopntalk(matrix) {
 
       const achFilled = Math.max(0, Math.min(100, achVal));
       const achRemain = Math.max(0, 100 - achFilled);
-      const achColor = achVal >= 100 ? '#10B981' : achVal >= 80 ? '#F59E0B' : '#F43F5E';
+      const achColor = achVal >= 110 ? '#10B981' : achVal >= 100 ? '#F59E0B' : '#F43F5E';
       const centerAchEl = document.getElementById('spvCenterAchVal');
       if (centerAchEl) centerAchEl.textContent = formatPct1Dec(achVal, false);
 
