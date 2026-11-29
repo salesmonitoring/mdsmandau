@@ -984,6 +984,7 @@ main { padding-top: 8px !important; }
                 <th class="py-3.5 px-4 text-right text-slate-900">TOTAL SALES</th>
                 <th class="py-3.5 px-3 text-center">vs LY</th>
                 <th class="py-3.5 px-3 text-center">Ach</th>
+                <th class="py-3.5 px-3 text-center">Contribusi</th>
               </tr>
             </thead>
             <tbody id="spvTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -2749,7 +2750,7 @@ function parseShopntalk(matrix) {
       const tfoot = document.getElementById('spvTableFoot');
 
       if (!displayRows.length) {
-        tbody.innerHTML = `<tr><td colspan="11" class="py-10 px-4 text-center text-slate-400">Tidak ada data SPV pada MASTER SPV.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" class="py-10 px-4 text-center text-slate-400">Tidak ada data SPV pada MASTER SPV.</td></tr>`;
         tfoot.innerHTML = '';
       } else {
         tbody.innerHTML = displayRows.map(r => {
@@ -2778,6 +2779,7 @@ function parseShopntalk(matrix) {
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achTotal)}">${formatPct1Dec(r.achTotal)}</span>
               </td>
+              <td class="py-3 px-3 text-center whitespace-nowrap font-bold">${formatPct1Dec(sumTotalSales ? r.totalSales / sumTotalSales * 100 : 0)}%</td>
             </tr>`;
         }).join('');
 
@@ -2805,6 +2807,7 @@ function parseShopntalk(matrix) {
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achVal)}">${formatPct1Dec(achVal)}</span>
             </td>
+            <td class="py-3.5 px-3 text-center whitespace-nowrap font-extrabold">100.0%</td>
           </tr>`;
       }
 
