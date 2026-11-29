@@ -1956,7 +1956,7 @@ function parseShopntalk(matrix) {
     tooltip: { callbacks: { label: (c) => ' ' + c.label + ': ' + formatRupiah(c.parsed.y) } }
   },
   scales: {
-    x: { grid: { display: false }, ticks: { callback: (v) => formatRupiah(v) } }
+    x: { grid: { display: false }, ticks: { font: { size: 10 } } },
     y: { grid: { display: false }, ticks: { callback: (v) => formatRupiah(v) } }
   }}
 });
