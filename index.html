@@ -2762,21 +2762,21 @@ function parseShopntalk(matrix) {
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyDp)}">${formatPct1Dec(r.vsLyDp, true)}</span>
               </td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.achDp)}">${formatPct1Dec(r.achDp)}</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achDp)}">${formatPct1Dec(r.achDp)}</span>
               </td>
               <td class="py-3 px-4 text-right font-bold text-sky-700 whitespace-nowrap">${formatRupiah(r.salesCv)}</td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyCv)}">${formatPct1Dec(r.vsLyCv, true)}</span>
               </td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.achCv)}">${formatPct1Dec(r.achCv)}</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achCv)}">${formatPct1Dec(r.achCv)}</span>
               </td>
               <td class="py-3 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatRupiah(r.totalSalesTy)}</td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyTotal)}">${formatPct1Dec(r.vsLyTotal, true)}</span>
               </td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.achTotal)}">${formatPct1Dec(r.achTotal)}</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achTotal)}">${formatPct1Dec(r.achTotal)}</span>
               </td>
             </tr>`;
         }).join('');
@@ -2789,21 +2789,21 @@ function parseShopntalk(matrix) {
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(vsLyDpTot)}">${formatPct1Dec(vsLyDpTot, true)}</span>
             </td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(achDpTot)}">${formatPct1Dec(achDpTot)}</span>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achDpTot)}">${formatPct1Dec(achDpTot)}</span>
             </td>
             <td class="py-3.5 px-4 text-right text-sky-800 whitespace-nowrap">${formatRupiah(sumSalesCv)}</td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(vsLyCvTot)}">${formatPct1Dec(vsLyCvTot, true)}</span>
             </td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
             </td>
             <td class="py-3.5 px-4 text-right text-slate-900 whitespace-nowrap">${formatRupiah(sumTotalTy)}</td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(growthVal)}">${formatPct1Dec(growthVal, true)}</span>
             </td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(achVal)}">${formatPct1Dec(achVal)}</span>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achVal)}">${formatPct1Dec(achVal)}</span>
             </td>
           </tr>`;
       }
