@@ -1303,7 +1303,7 @@ main { padding-top: 8px !important; }
       return out;
     }
 
-    // 2. MASTER BARCODE (GID 292538885) & SHOPNTALK (GID 1151225502): A Tanggal | B BARCODE | C NAMA | D NET SALES | E NET QTY | F TARGET | G JABATAN
+    // 2. MASTER BARCODE (GID 292538885) ONLY : A Tanggal | B BARCODE | C NAMA | D NET SALES | E NET QTY | F TARGET | G JABATAN
     function parseMasterBarcode(matrix) {
       if (!Array.isArray(matrix) || matrix.length === 0) return [];
       const hdrIdx = findRowIndexContaining(matrix, 'tanggal');
@@ -1339,7 +1339,36 @@ main { padding-top: 8px !important; }
       }
       return out;
     }
-
+// 2b. SHOPNTALK (GID 1151225502) - SENDIRI, JANGAN NUMPANG
+// A DATE | B BARCODE | C NAMA | D Sales S&T | E Trx S&T | F Qty S&T | G Target S&T | H JABATAN
+function parseShopntalk(matrix) {
+  if (!Array.isArray(matrix) || matrix.length === 0) return [];
+  const hdrIdx = findRowIndexContaining(matrix, 'tanggal');
+  const startRow = hdrIdx >= 0 ? hdrIdx + 1 : 1;
+  const out = [];
+  for (let i = startRow; i < matrix.length; i++) {
+    const r = matrix[i] || [];
+    const rawDate = String(r[0] ?? '').trim();
+    const barcode = String(r[1] ?? '').trim();
+    if (!rawDate && !barcode) continue;
+    if (!barcode || barcode.toLowerCase() === 'barcode') continue;
+    const dt = parseTgl(rawDate);
+    const isoDate = dt ? dateToISO(dt) : '';
+    const nama = String(r[2] ?? '').trim();
+    const netSales = parseNumber(r[3]);
+    const trx = parseNumber(r[4]);
+    const qty = parseNumber(r[5]);
+    const target = parseNumber(r[6]);
+    const jabatan = String(r[7] ?? '').trim();
+    out.push({
+      tanggal: isoDate, date: dt,
+      barcode, nama,
+      netSales, sales: netSales,
+      trx, qty, target, jabatan,
+    });
+  }
+  return out;
+}
     // 3. MASTER SPV (GID 1979255634)
     function isInvalidSpvNama(val) {
       const s = String(val ?? '').trim();
@@ -1468,7 +1497,7 @@ main { padding-top: 8px !important; }
           fetchSheetRows(SHEET_CONFIGS.barcode, parseMasterBarcode),
           fetchSheetRows(SHEET_CONFIGS.spv, parseMasterSpv),
           fetchSheetRows(SHEET_CONFIGS.inventory, parseMasterInventory),
-          fetchSheetRows(SHEET_CONFIGS.shopntalk, parseMasterBarcode)
+          fetchSheetRows(SHEET_CONFIGS.shopntalk, parseShopntalk)
         ]);
 
         STATE.masterBrand = resBrand.rows;
