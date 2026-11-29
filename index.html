@@ -2779,7 +2779,7 @@ function parseShopntalk(matrix) {
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achTotal)}">${formatPct1Dec(r.achTotal)}</span>
               </td>
-              <td class="py-3 px-3 text-center whitespace-nowrap font-bold">${formatPct1Dec(sumTotalSales ? r.totalSales / sumTotalSales * 100 : 0)}%</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap font-bold">${formatPct1Dec(sumTotalTy ? r.totalSales / sumTotalTy * 100 : 0)}%</td>
             </tr>`;
         }).join('');
 
