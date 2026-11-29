@@ -2823,6 +2823,7 @@ function parseShopntalk(matrix) {
         type: 'bar',
         data: {
           labels,
+          datasets: [
           { label: 'Sales', data: rows.map(r => r.salesDp + r.salesCv), backgroundColor: '#4F46E5', borderRadius: 6, yAxisID: 'y' },
 { label: 'Kontribusi %', data: rows.map(r => sumTotalTy ? (r.salesDp + r.salesCv) / sumTotalTy * 100 : 0), type: 'line', borderColor: '#F59E0B', backgroundColor: '#F59E0B', borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: 'y1' }
           ]
