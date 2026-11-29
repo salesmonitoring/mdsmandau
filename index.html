@@ -2734,7 +2734,7 @@ function parseShopntalk(matrix) {
           `TOTAL SALES: ${formatRupiah(spv.totalSalesTy)} | TARGET PRORATA: ${formatRupiah(spv.totalTarget)} (DP: ${formatRupiah(spv.targetDp)} • CV: ${formatRupiah(spv.targetCv)})`;
 
         const line4 = document.getElementById('spvCardLine4');
-        line4.innerHTML = `<span>Ach Total:</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(spv.achTotal)}">${formatPct1Dec(spv.achTotal)}</span>`;
+        line4.innerHTML = `<span>Ach Total:</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(spv.achTotal)}">${formatPct1Dec(spv.achTotal)}</span>`;
 
         document.getElementById('spvCardLine5').textContent =
           `vs LY Total: ${formatPct1Dec(spv.vsLyTotal, true)} (TOTAL SALES LY: ${formatRupiah(spv.totalSalesLy)})`;
