@@ -2826,7 +2826,7 @@ function parseShopntalk(matrix) {
         data: {
           labels,
           datasets: [
-          { label: 'Sales', data: rows.map(r => r.salesDp + r.salesCv), backgroundColor: '#4F46E5', borderRadius: 6, yAxisID: 'y' },
+          { label: 'Sales', data: rows.map(r => r.salesDp + r.salesCv), backgroundColor: '#60A5FA', borderRadius: 6, yAxisID: 'y' },
 { label: 'Kontribusi %', data: rows.map(r => sumTotalTy ? (r.salesDp + r.salesCv) / sumTotalTy * 100 : 0), type: 'line', borderColor: '#F59E0B', pointRadius: 5, pointBackgroundColor: '#F59E0B', pointBorderColor: '#fff', pointBorderWidth: 2,backgroundColor: '#F59E0B', borderWidth: 3, tension: 0.3, yAxisID: 'y1' , datalabels: { display: true, color: '#111', font: { size: 11, weight: '700' }, formatter: v => v.toFixed(1) + '%' }}
           ]
         },
