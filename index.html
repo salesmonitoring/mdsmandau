@@ -2471,10 +2471,10 @@ function parseShopntalk(matrix) {
     }
 
     function getAchColorClass(achVal) {
-      if (achVal >= 100) return 'text-emerald-700 bg-emerald-100';
-      if (achVal >= 80) return 'text-amber-800 bg-amber-100';
-      return 'text-rose-700 bg-rose-100';
-    }
+  if (achVal > 110) return 'text-emerald-700 bg-emerald-100';
+  if (achVal >= 100) return 'text-amber-800 bg-amber-100';
+  return 'text-rose-700 bg-rose-100';
+}
 
     function getSpvPctBadgeClass(val) {
       return val >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
