@@ -2823,9 +2823,8 @@ function parseShopntalk(matrix) {
         type: 'bar',
         data: {
           labels,
-          datasets: [
-            { label: 'Sales DP', data: rows.map(r => r.salesDp), backgroundColor: '#4F46E5', borderRadius: 6 },
-            { label: 'Sales CV', data: rows.map(r => r.salesCv), backgroundColor: '#0EA5E9', borderRadius: 6 }
+          { label: 'Sales', data: rows.map(r => r.salesDp + r.salesCv), backgroundColor: '#4F46E5', borderRadius: 6, yAxisID: 'y' },
+{ label: 'Kontribusi %', data: rows.map(r => sumTotalTy ? (r.salesDp + r.salesCv) / sumTotalTy * 100 : 0), type: 'line', borderColor: '#F59E0B', backgroundColor: '#F59E0B', borderWidth: 3, pointRadius: 4, tension: 0.3, yAxisID: 'y1' }
           ]
         },
         options: {
@@ -2833,10 +2832,11 @@ function parseShopntalk(matrix) {
           maintainAspectRatio: false,
           plugins: {
             legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11, weight: '600' } } },
-            tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${formatRupiah(c.raw)}` } }
+            label: c => c.dataset.label === 'Kontribusi %' ? \c.dataset.label:{c.dataset.label}: c.dataset.label:{c.parsed.y.toFixed(1)}%` : `c.dataset.label:{c.dataset.label}: c.dataset.label:{formatRupiah(c.raw)}``
           },
           scales: {
             y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 11 }, callback: v => 'Rp ' + (v / 1000000).toFixed(0) + 'jt' } },
+            y1: { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { callback: v => v + '%' } },
             x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
           }
         }
