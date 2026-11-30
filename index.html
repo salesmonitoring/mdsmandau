@@ -2554,6 +2554,8 @@ function parseShopntalk(matrix) {
             jabatan: r.jabatan || '-',
             sumTargetDp: 0,
             sumTargetCv: 0,
+            sumTargetSnt: 0,
+            sumSalesSnt: 0,   
             maxTargetDp: 0,
             maxTargetCv: 0,
             sumSalesDpAll: 0,
@@ -2568,6 +2570,8 @@ function parseShopntalk(matrix) {
         if ((!meta.jabatan || meta.jabatan === '-') && r.jabatan) meta.jabatan = r.jabatan;
         meta.sumTargetDp += r.targetDp;
         meta.sumTargetCv += r.targetCv;
+        meta.sumTargetSnt += r.targetSnt || 0;
+        meta.sumSalesSnt += r.salesSnt || 0;
         if (r.targetDp > meta.maxTargetDp) meta.maxTargetDp = r.targetDp;
         if (r.targetCv > meta.maxTargetCv) meta.maxTargetCv = r.targetCv;
         meta.sumSalesDpAll += r.salesDp;
@@ -2610,6 +2614,8 @@ function parseShopntalk(matrix) {
           item.salesLyCv = meta.sumSalesLyCvAll;
           item.targetDp = meta.sumTargetDp;
           item.targetCv = meta.sumTargetCv;
+          item.targetSnt = meta.sumTargetSnt;
+          item.salesSnt = meta.sumSalesSnt;
         });
       } else {
         const tyRows = validDatedRows.filter(r => {
@@ -2643,6 +2649,8 @@ function parseShopntalk(matrix) {
           if (!item) return;
           item.targetDp = meta.sumTargetDp;
           item.targetCv = meta.sumTargetCv;
+          item.targetSnt = meta.sumTargetSnt;
+          item.salesSnt = meta.sumSalesSnt;
         });
       }
 
@@ -2656,7 +2664,7 @@ function parseShopntalk(matrix) {
 
         item.vsLyCv = item.salesLyCv > 0 ? ((item.salesCv - item.salesLyCv) / item.salesLyCv) * 100 : 0;
         item.achCv = item.targetCv > 0 ? (item.salesCv / item.targetCv) * 100 : 0;
-
+        item.achSnt = item.targetSnt > 0 ? (item.salesSnt / item.targetSnt) * 100 : 0;
         item.vsLyTotal = item.totalSalesLy > 0 ? ((item.totalSalesTy - item.totalSalesLy) / item.totalSalesLy) * 100 : 0;
         item.achTotal = item.totalTarget > 0 ? (item.totalSalesTy / item.totalTarget) * 100 : 0;
 
@@ -2710,6 +2718,9 @@ function parseShopntalk(matrix) {
 
       const vsLyCvTot = sumSalesLyCv > 0 ? ((sumSalesCv - sumSalesLyCv) / sumSalesLyCv) * 100 : 0;
       const achCvTot = sumTargetCv > 0 ? (sumSalesCv / sumTargetCv) * 100 : 0;
+      const sumTargetSnt = displayRows.reduce((s, r) => s + r.targetSnt, 0);
+      const sumSalesSnt = displayRows.reduce((s, r) => s + r.salesSnt, 0);
+      const achSntTot = sumTargetSnt > 0 ? (sumSalesSnt / sumTargetSnt) * 100 : 0;
 
       const achVal = sumTotalTarget > 0 ? (sumTotalTy / sumTotalTarget) * 100 : 0;
       const growthVal = sumTotalLy > 0 ? ((sumTotalTy - sumTotalLy) / sumTotalLy) * 100 : 0;
@@ -2771,7 +2782,7 @@ function parseShopntalk(matrix) {
       const tfoot = document.getElementById('spvTableFoot');
 
       if (!displayRows.length) {
-        tbody.innerHTML = `<tr><td colspan="12" class="py-10 px-4 text-center text-slate-400">Tidak ada data SPV pada MASTER SPV.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="15" class="py-10 px-4 text-center text-slate-400">Tidak ada data SPV pada MASTER SPV.</td></tr>`;
         tfoot.innerHTML = '';
       } else {
         tbody.innerHTML = displayRows.map(r => {
@@ -2792,6 +2803,11 @@ function parseShopntalk(matrix) {
               </td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achCv)}">${formatPct1Dec(r.achCv)}</span>
+              </td>
+              <td class="py-3 px-4 text-right font-bold text-amber-700 whitespace-nowrap">${formatRupiah(r.targetSnt)}</td>
+              <td class="py-3 px-4 text-right font-bold text-amber-700 whitespace-nowrap">${formatRupiah(r.salesSnt)}</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achSnt)}">${formatPct1Dec(r.achSnt)}</span>
               </td>
               <td class="py-3 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatRupiah(r.totalSalesTy)}</td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
@@ -2821,6 +2837,9 @@ function parseShopntalk(matrix) {
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
             </td>
+            <td class="px-3 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumTargetSnt)}</td>
+            <td class="px-3 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumSalesSnt)}</td>
+            <td class="px-3 py-2 text-right font-bold text-xs whitespace-nowrap ${getAchColorClass(achSntTot)}">${formatPct1Dec(achSntTot)}</td>
             <td class="py-3.5 px-4 text-right text-slate-900 whitespace-nowrap">${formatRupiah(sumTotalTy)}</td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(growthVal)}">${formatPct1Dec(growthVal, true)}</span>
