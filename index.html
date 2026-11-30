@@ -59,7 +59,7 @@ main { padding-top: 8px !important; }
   <!-- Z-STEP 1 (TOP-LEFT -> TOP-RIGHT): EXECUTIVE HEADER & VIEW NAVIGATION    -->
   <!-- ======================================================================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2">
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
 
         <!-- TOP-LEFT: Brand Identity & LIVE Status Badge -->
@@ -104,28 +104,28 @@ main { padding-top: 8px !important; }
         <!-- TOP-RIGHT: View Switcher Tabs + Reset Filters & Refresh Live Data -->
         <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2.5">
           <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button onclick="switchTab('brand')" id="nav-desk-brand" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
+            <button onclick="switchTab('brand')" id="nav-desk-brand" class="px-1.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
               Sales by Brand &amp; Inventory
             </button>
-            <button onclick="switchTab('person')" id="nav-desk-person" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            <button onclick="switchTab('person')" id="nav-desk-person" class="px-1.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
               Sales by Person (Barcode)
             </button>
-            <button onclick="switchTab('shopntalk')" id="nav-desk-shopntalk" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            <button onclick="switchTab('shopntalk')" id="nav-desk-shopntalk" class="px-1.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
               Sales shopntalk
             </button>
-            <button onclick="switchTab('spv')" id="nav-desk-spv" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            <button onclick="switchTab('spv')" id="nav-desk-spv" class="px-1.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
               Sales by SPV
             </button>
           </nav>
 
           <div class="hidden xl:flex items-center gap-2">
-            <button onclick="resetCurrentTabFilters()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
+            <button onclick="resetCurrentTabFilters()" class="inline-flex items-center gap-1.5 px-1 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
               <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5"/>
               </svg>
               <span>Reset Filters</span>
             </button>
-            <button onclick="loadAllData()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition">
+            <button onclick="loadAllData()" class="inline-flex items-center gap-1.5 px-1.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition">
               <svg id="refreshIconDesk" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 17.36A9 9 0 0 0 20.49 15M18.36 6.64A9 9 0 0 0 3.51 9"/>
               </svg>
@@ -192,21 +192,21 @@ main { padding-top: 8px !important; }
           <!-- From Date -->
           <div>
             <label for="brandFromDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dari Tanggal</label>
-            <input type="date" id="brandFromDate" value="2026-01-01" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="brandFromDate" value="2026-01-01" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="brandFromDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">01/01/2026</span>
           </div>
 
           <!-- To Date -->
           <div>
             <label for="brandToDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Sampai Tanggal</label>
-            <input type="date" id="brandToDate" value="2026-01-31" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="brandToDate" value="2026-01-31" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="brandToDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">31/01/2026</span>
           </div>
 
           <!-- Primary Brand Dropdown (Top) -->
           <div>
             <label for="brandTopSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Brand Utama</label>
-            <select id="brandTopSelect" onchange="onBrandDropdownChange('top')" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="brandTopSelect" onchange="onBrandDropdownChange('top')" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua Brand</option>
             </select>
           </div>
@@ -214,7 +214,7 @@ main { padding-top: 8px !important; }
           <!-- Dept Dropdown -->
           <div>
             <label for="brandDeptSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dept</label>
-            <select id="brandDeptSelect" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="brandDeptSelect" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua Dept</option>
             </select>
           </div>
@@ -222,7 +222,7 @@ main { padding-top: 8px !important; }
           <!-- Category Dropdown -->
           <div>
             <label for="brandCategorySelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Category</label>
-            <select id="brandCategorySelect" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="brandCategorySelect" onchange="renderBrandView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua Category</option>
             </select>
           </div>
@@ -230,7 +230,7 @@ main { padding-top: 8px !important; }
           <!-- Sort By Dropdown -->
           <div>
             <label for="brandSortSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Urutkan</label>
-            <select id="brandSortSelect" onchange="onBrandSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="brandSortSelect" onchange="onBrandSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="sales:desc">Sales Tertinggi (Rp)</option>
               <option value="sales:asc">Sales Terendah (Rp)</option>
               <option value="qty:desc">Qty Terjual Terbanyak</option>
@@ -243,7 +243,7 @@ main { padding-top: 8px !important; }
         <!-- Date Range Error Banner (DARI > SAMPAI) -->
         <div id="brandDateError" class="hidden bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800">
           <span class="font-bold">DARI &gt; SAMPAI — Tanggal mulai lebih besar dari tanggal akhir.</span>
-          <button onclick="swapDates('brandFromDate', 'brandToDate', renderBrandView)" class="px-3 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
+          <button onclick="swapDates('brandFromDate', 'brandToDate', renderBrandView)" class="px-1 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
             Tukar Tanggal
           </button>
         </div>
@@ -334,7 +334,7 @@ main { padding-top: 8px !important; }
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <!-- Synced Bottom Brand Dropdown -->
-            <select id="brandBottomSelect" onchange="onBrandDropdownChange('bottom')" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none">
+            <select id="brandBottomSelect" onchange="onBrandDropdownChange('bottom')" class="rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs font-bold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none">
               <option value="ALL">Semua Brand</option>
             </select>
 
@@ -345,7 +345,7 @@ main { padding-top: 8px !important; }
               </svg>
             </div>
 
-            <button onclick="exportCSV('brand')" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+            <button onclick="exportCSV('brand')" class="inline-flex items-center justify-center gap-1.5 px-1.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
               <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
               </svg>
@@ -358,17 +358,17 @@ main { padding-top: 8px !important; }
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider select-none">
-                <th onclick="toggleBrandSort('brand')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">Brand ↕</th>
-                <th onclick="toggleBrandSort('dept')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">Dept ↕</th>
-                <th onclick="toggleBrandSort('category')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">Category ↕</th>
-                <th onclick="toggleBrandSort('sales')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">Sales (Rp) ↕</th>
-                <th onclick="toggleBrandSort('qty')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">Qty ↕</th>
-                <th onclick="toggleBrandSort('invTotal')" class="py-3.5 px-4 text-right bg-indigo-50/40 text-indigo-800 cursor-pointer">TOTAL INVENTORY ↕</th>
-                <th onclick="toggleBrandSort('m0_3')" class="py-3.5 px-3 text-right cursor-pointer hover:text-indigo-600">0-3 Bln ↕</th>
-                <th onclick="toggleBrandSort('m4_6')" class="py-3.5 px-3 text-right cursor-pointer hover:text-indigo-600">4-6 Bln ↕</th>
-                <th onclick="toggleBrandSort('m6_9')" class="py-3.5 px-3 text-right cursor-pointer hover:text-indigo-600">6-9 Bln ↕</th>
-                <th onclick="toggleBrandSort('m9_12')" class="py-3.5 px-3 text-right cursor-pointer hover:text-indigo-600">9-12 Bln ↕</th>
-                <th onclick="toggleBrandSort('m12_plus')" class="py-3.5 px-4 text-right cursor-pointer hover:text-rose-600">&gt;12 Bln ↕</th>
+                <th onclick="toggleBrandSort('brand')" class=" cursor-pointer hover:text-indigo-600">Brand ↕</th>
+                <th onclick="toggleBrandSort('dept')" class=" cursor-pointer hover:text-indigo-600">Dept ↕</th>
+                <th onclick="toggleBrandSort('category')" class=" cursor-pointer hover:text-indigo-600">Category ↕</th>
+                <th onclick="toggleBrandSort('sales')" class=" text-right cursor-pointer hover:text-indigo-600">Sales (Rp) ↕</th>
+                <th onclick="toggleBrandSort('qty')" class=" text-right cursor-pointer hover:text-indigo-600">Qty ↕</th>
+                <th onclick="toggleBrandSort('invTotal')" class=" text-right bg-indigo-50/40 text-indigo-800 cursor-pointer">TOTAL INVENTORY ↕</th>
+                <th onclick="toggleBrandSort('m0_3')" class="py-2 px-1 text-right cursor-pointer hover:text-indigo-600">0-3 Bln ↕</th>
+                <th onclick="toggleBrandSort('m4_6')" class="py-2 px-1 text-right cursor-pointer hover:text-indigo-600">4-6 Bln ↕</th>
+                <th onclick="toggleBrandSort('m6_9')" class="py-2 px-1 text-right cursor-pointer hover:text-indigo-600">6-9 Bln ↕</th>
+                <th onclick="toggleBrandSort('m9_12')" class="py-2 px-1 text-right cursor-pointer hover:text-indigo-600">9-12 Bln ↕</th>
+                <th onclick="toggleBrandSort('m12_plus')" class=" text-right cursor-pointer hover:text-rose-600">&gt;12 Bln ↕</th>
               </tr>
             </thead>
             <tbody id="brandTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -403,21 +403,21 @@ main { padding-top: 8px !important; }
           <!-- From Date -->
           <div>
             <label for="personFromDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dari Tanggal</label>
-            <input type="date" id="personFromDate" value="2026-11-01" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="personFromDate" value="2026-11-01" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="personFromDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">01/11/2026</span>
           </div>
 
           <!-- To Date -->
           <div>
             <label for="personToDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Sampai Tanggal</label>
-            <input type="date" id="personToDate" value="2026-11-02" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="personToDate" value="2026-11-02" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="personToDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">02/11/2026</span>
           </div>
 
           <!-- Barcode / SPG Dropdown -->
           <div>
             <label for="personBarcodeSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Barcode / SPG</label>
-            <select id="personBarcodeSelect" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="personBarcodeSelect" onchange="renderPersonView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua Barcode / SPG</option>
             </select>
           </div>
@@ -425,7 +425,7 @@ main { padding-top: 8px !important; }
           <!-- Sort By Dropdown -->
           <div>
             <label for="personSortSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Urutkan</label>
-            <select id="personSortSelect" onchange="onPersonSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="personSortSelect" onchange="onPersonSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="sales:desc">Sales Tertinggi (Rp)</option>
               <option value="sales:asc">Sales Terendah (Rp)</option>
               <option value="qty:desc">Qty Terbanyak (Pcs)</option>
@@ -439,7 +439,7 @@ main { padding-top: 8px !important; }
         <!-- Date Range Error Banner (DARI > SAMPAI) -->
         <div id="personDateError" class="hidden bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800">
           <span class="font-bold">DARI &gt; SAMPAI — Tanggal mulai lebih besar dari tanggal akhir.</span>
-          <button onclick="swapDates('personFromDate', 'personToDate', renderPersonView)" class="px-3 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
+          <button onclick="swapDates('personFromDate', 'personToDate', renderPersonView)" class="px-1 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
             Tukar Tanggal
           </button>
         </div>
@@ -457,19 +457,19 @@ main { padding-top: 8px !important; }
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Sales</span>
               <span id="spotNetSales" class="text-sm sm:text-base font-extrabold text-emerald-300">Rp 0</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Qty</span>
               <span id="spotNetQty" class="text-sm sm:text-base font-extrabold">0 Pcs</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Target</span>
               <span id="spotDiscount" class="text-sm sm:text-base font-extrabold text-amber-300">Rp 0</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">ACH</span>
               <span id="spotAvgPrice" class="text-sm sm:text-base font-extrabold text-indigo-200">0%</span>
             </div>
@@ -557,7 +557,7 @@ main { padding-top: 8px !important; }
                 <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
               </svg>
             </div>
-            <button onclick="exportCSV('person')" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+            <button onclick="exportCSV('person')" class="inline-flex items-center justify-center gap-1.5 px-1.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
               <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
               </svg>
@@ -570,14 +570,14 @@ main { padding-top: 8px !important; }
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider select-none">
-                <th class="py-3.5 px-4 w-14 text-center">RANK</th>
-                <th onclick="togglePersonSort('barcode')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">BARCODE ↕</th>
-                <th onclick="togglePersonSort('nama')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">NAMA ↕</th>
-                <th onclick="togglePersonSort('sales')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">SALES ↕</th>
-                <th onclick="togglePersonSort('qty')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">QTY ↕</th>
-                <th onclick="togglePersonSort('target')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">TARGET ↕</th>
-                <th onclick="togglePersonSort('ach')" class="py-3.5 px-4 text-center cursor-pointer hover:text-indigo-600">ACH ↕</th>
-                <th onclick="togglePersonSort('jabatan')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">JABATAN ↕</th>
+                <th class=" w-14 text-center">RANK</th>
+                <th onclick="togglePersonSort('barcode')" class=" cursor-pointer hover:text-indigo-600">BARCODE ↕</th>
+                <th onclick="togglePersonSort('nama')" class=" cursor-pointer hover:text-indigo-600">NAMA ↕</th>
+                <th onclick="togglePersonSort('sales')" class=" text-right cursor-pointer hover:text-indigo-600">SALES ↕</th>
+                <th onclick="togglePersonSort('qty')" class=" text-right cursor-pointer hover:text-indigo-600">QTY ↕</th>
+                <th onclick="togglePersonSort('target')" class=" text-right cursor-pointer hover:text-indigo-600">TARGET ↕</th>
+                <th onclick="togglePersonSort('ach')" class=" text-center cursor-pointer hover:text-indigo-600">ACH ↕</th>
+                <th onclick="togglePersonSort('jabatan')" class=" cursor-pointer hover:text-indigo-600">JABATAN ↕</th>
               </tr>
             </thead>
             <tbody id="personTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -612,21 +612,21 @@ main { padding-top: 8px !important; }
           <!-- From Date -->
           <div>
             <label for="shopntalkFromDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dari Tanggal</label>
-            <input type="date" id="shopntalkFromDate" value="2026-11-01" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="shopntalkFromDate" value="2026-11-01" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="shopntalkFromDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">01/11/2026</span>
           </div>
 
           <!-- To Date -->
           <div>
             <label for="shopntalkToDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Sampai Tanggal</label>
-            <input type="date" id="shopntalkToDate" value="2026-11-05" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="shopntalkToDate" value="2026-11-05" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="shopntalkToDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">05/11/2026</span>
           </div>
 
           <!-- Barcode / SPG Dropdown -->
           <div>
             <label for="shopntalkBarcodeSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Barcode / SPG</label>
-            <select id="shopntalkBarcodeSelect" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="shopntalkBarcodeSelect" onchange="renderShopntalkView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua Barcode / SPG</option>
             </select>
           </div>
@@ -634,7 +634,7 @@ main { padding-top: 8px !important; }
           <!-- Sort By Dropdown -->
           <div>
             <label for="shopntalkSortSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Urutkan</label>
-            <select id="shopntalkSortSelect" onchange="onShopntalkSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="shopntalkSortSelect" onchange="onShopntalkSortDropdownChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="sales:desc">Sales Tertinggi (Rp)</option>
               <option value="sales:asc">Sales Terendah (Rp)</option>
               <option value="qty:desc">Qty Terbanyak (Pcs)</option>
@@ -648,7 +648,7 @@ main { padding-top: 8px !important; }
         <!-- Date Range Error Banner (DARI > SAMPAI) -->
         <div id="shopntalkDateError" class="hidden bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800">
           <span class="font-bold">DARI &gt; SAMPAI — Tanggal mulai lebih besar dari tanggal akhir.</span>
-          <button onclick="swapDates('shopntalkFromDate', 'shopntalkToDate', renderShopntalkView)" class="px-3 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
+          <button onclick="swapDates('shopntalkFromDate', 'shopntalkToDate', renderShopntalkView)" class="px-1 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
             Tukar Tanggal
           </button>
         </div>
@@ -666,19 +666,19 @@ main { padding-top: 8px !important; }
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Sales</span>
               <span id="spotShopntalkNetSales" class="text-sm sm:text-base font-extrabold text-emerald-300">Rp 0</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Qty</span>
               <span id="spotShopntalkNetQty" class="text-sm sm:text-base font-extrabold">0 Pcs</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">Target</span>
               <span id="spotShopntalkTarget" class="text-sm sm:text-base font-extrabold text-amber-300">Rp 0</span>
             </div>
-            <div class="bg-white/10 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white/10 rounded-xl px-1.5 py-2.5">
               <span class="text-[11px] text-slate-300 block">ACH</span>
               <span id="spotShopntalkAch" class="text-sm sm:text-base font-extrabold text-indigo-200">0%</span>
             </div>
@@ -766,7 +766,7 @@ main { padding-top: 8px !important; }
                 <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
               </svg>
             </div>
-            <button onclick="exportCSV('shopntalk')" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+            <button onclick="exportCSV('shopntalk')" class="inline-flex items-center justify-center gap-1.5 px-1.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
               <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
               </svg>
@@ -779,14 +779,14 @@ main { padding-top: 8px !important; }
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider select-none">
-                <th class="py-3.5 px-4 w-14 text-center">RANK</th>
-                <th onclick="toggleShopntalkSort('barcode')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">BARCODE ↕</th>
-                <th onclick="toggleShopntalkSort('nama')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">NAMA ↕</th>
-                <th onclick="toggleShopntalkSort('sales')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">SALES ↕</th>
-                <th onclick="toggleShopntalkSort('qty')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">QTY ↕</th>
-                <th onclick="toggleShopntalkSort('target')" class="py-3.5 px-4 text-right cursor-pointer hover:text-indigo-600">TARGET ↕</th>
-                <th onclick="toggleShopntalkSort('ach')" class="py-3.5 px-4 text-center cursor-pointer hover:text-indigo-600">ACH ↕</th>
-                <th onclick="toggleShopntalkSort('jabatan')" class="py-3.5 px-4 cursor-pointer hover:text-indigo-600">JABATAN ↕</th>
+                <th class=" w-14 text-center">RANK</th>
+                <th onclick="toggleShopntalkSort('barcode')" class=" cursor-pointer hover:text-indigo-600">BARCODE ↕</th>
+                <th onclick="toggleShopntalkSort('nama')" class=" cursor-pointer hover:text-indigo-600">NAMA ↕</th>
+                <th onclick="toggleShopntalkSort('sales')" class=" text-right cursor-pointer hover:text-indigo-600">SALES ↕</th>
+                <th onclick="toggleShopntalkSort('qty')" class=" text-right cursor-pointer hover:text-indigo-600">QTY ↕</th>
+                <th onclick="toggleShopntalkSort('target')" class=" text-right cursor-pointer hover:text-indigo-600">TARGET ↕</th>
+                <th onclick="toggleShopntalkSort('ach')" class=" text-center cursor-pointer hover:text-indigo-600">ACH ↕</th>
+                <th onclick="toggleShopntalkSort('jabatan')" class=" cursor-pointer hover:text-indigo-600">JABATAN ↕</th>
               </tr>
             </thead>
             <tbody id="shopntalkTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -821,7 +821,7 @@ main { padding-top: 8px !important; }
           <!-- Dropdown SPV (NAMA dari Kolom C) -->
           <div class="lg:col-span-4">
             <label for="spvJabatanSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dropdown SPV (NAMA)</label>
-            <select id="spvJabatanSelect" onchange="renderSpvView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
+            <select id="spvJabatanSelect" onchange="renderSpvView()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15">
               <option value="ALL">Semua SPV</option>
             </select>
           </div>
@@ -829,14 +829,14 @@ main { padding-top: 8px !important; }
           <!-- Dari Tanggal (SPV only) -->
           <div class="lg:col-span-3">
             <label for="spvFromDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Dari Tanggal (DD/MM/YYYY)</label>
-            <input type="date" id="spvFromDate" value="2026-01-01" onchange="applySpvDateFilter()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="spvFromDate" value="2026-01-01" onchange="applySpvDateFilter()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="spvFromDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">01/01/2026</span>
           </div>
 
           <!-- Sampai Tanggal (SPV only) -->
           <div class="lg:col-span-3">
             <label for="spvToDate" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Sampai Tanggal (DD/MM/YYYY)</label>
-            <input type="date" id="spvToDate" value="2026-01-31" onchange="applySpvDateFilter()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
+            <input type="date" id="spvToDate" value="2026-01-31" onchange="applySpvDateFilter()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-1 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15" />
             <span id="spvToDisplay" class="block text-[11px] text-slate-400 mt-0.5 font-mono">31/01/2026</span>
           </div>
 
@@ -849,14 +849,14 @@ main { padding-top: 8px !important; }
         </div>
 
         <!-- Mandatory SPV Debug Line -->
-        <div id="spvDebugLine" class="bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-mono text-slate-700">
+        <div id="spvDebugLine" class="bg-slate-100 border border-slate-200 rounded-xl px-1.5 py-2 text-xs font-mono text-slate-700">
           SPV tampil: 0 baris | NAMA pertama: - | Dropdown SPV: 1 opsi
         </div>
 
         <!-- Date Range Error Banner (DARI > SAMPAI) -->
         <div id="spvDateError" class="hidden bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800">
           <span class="font-bold">DARI &gt; SAMPAI — Tanggal mulai lebih besar dari tanggal akhir.</span>
-          <button onclick="swapDates('spvFromDate', 'spvToDate', applySpvDateFilter)" class="px-3 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
+          <button onclick="swapDates('spvFromDate', 'spvToDate', applySpvDateFilter)" class="px-1 py-1 rounded-lg bg-rose-700 text-white font-bold hover:bg-rose-800 transition shrink-0">
             Tukar Tanggal
           </button>
         </div>
@@ -961,7 +961,7 @@ main { padding-top: 8px !important; }
             <p class="text-xs text-slate-500 mt-0.5">NAMA | JABATAN | SALES DP | vs LY | Ach | SALES CV | vs LY | Ach | TOTAL SALES | vs LY | Ach + baris TOTAL</p>
           </div>
 
-          <button onclick="exportCSV('spv')" class="self-start md:self-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+          <button onclick="exportCSV('spv')" class="self-start md:self-auto inline-flex items-center justify-center gap-1.5 px-1.5 py-2 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
             <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
             </svg>
@@ -969,26 +969,26 @@ main { padding-top: 8px !important; }
           </button>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+        <div class="w-full overflow-visible">
+          <table class="w-full text-left border-collapse text-[10px]">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider select-none">
-                <th class="py-3.5 px-4">NAMA</th>
-                <th class="py-3.5 px-4">JABATAN</th>
-                <th class="py-3.5 px-4 text-right text-indigo-700">SALES DP</th>
-                <th class="py-3.5 px-3 text-center">vs LY</th>
-                <th class="py-3.5 px-3 text-center">Ach</th>
-                <th class="py-3.5 px-4 text-right text-sky-700">SALES CV</th>
-                <th class="py-3.5 px-3 text-center">vs LY</th>
-                <th class="py-3.5 px-3 text-center">Ach</th>
-                <th class="py-3.5 px-4 text-right text-orange-700">TARGET SNT</th>
-                <th class="py-3.5 px-3 text-right text-orange-700">SALES SNT</th>
-                <th class="py-3.5 px-3 text-center">Ach</th>
-                <th class="py-3.5 px-4 text-right text-orange-700">TOTAL SALES</th>
-                <th class="py-3.5 px-3 text-center">vs LY</th>
-                <th class="py-3.5 px-3 text-center">Ach</th>
-                <th class="py-3.5 px-3 text-center">Growth</th>
-                <th class="py-3.5 px-3 text-center">Contribusi</th>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase tracking-wider select-none">
+                <th class="">NAMA</th>
+                <th class="">JABATAN</th>
+                <th class=" text-right text-indigo-700">SALES DP</th>
+                <th class="py-2 px-1 text-center">vs LY</th>
+                <th class="py-2 px-1 text-center">Ach</th>
+                <th class=" text-right text-sky-700">SALES CV</th>
+                <th class="py-2 px-1 text-center">vs LY</th>
+                <th class="py-2 px-1 text-center">Ach</th>
+                <th class=" text-right text-orange-700">TARGET SNT</th>
+                <th class="py-2 px-1 text-right text-orange-700">SALES SNT</th>
+                <th class="py-2 px-1 text-center">Ach</th>
+                <th class=" text-right text-orange-700">TOTAL SALES</th>
+                <th class="py-2 px-1 text-center">vs LY</th>
+                <th class="py-2 px-1 text-center">Ach</th>
+                <th class="py-2 px-1 text-center">Growth</th>
+                <th class="py-2 px-1 text-center">Contribusi</th>
               </tr>
             </thead>
             <tbody id="spvTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -1916,10 +1916,10 @@ function parseShopntalk(matrix) {
             <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatRupiah(r.sales)}</td>
             <td class="py-3 px-4 text-right font-semibold text-slate-700 whitespace-nowrap">${formatQty(r.qty)}</td>
             <td class="py-3 px-4 text-right font-extrabold text-indigo-800 bg-indigo-50/30 whitespace-nowrap">${formatQty(r.invTotal)}</td>
-            <td class="py-3 px-3 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m0_3)}</td>
-            <td class="py-3 px-3 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m4_6)}</td>
-            <td class="py-3 px-3 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m6_9)}</td>
-            <td class="py-3 px-3 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m9_12)}</td>
+            <td class="py-3 px-1 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m0_3)}</td>
+            <td class="py-3 px-1 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m4_6)}</td>
+            <td class="py-3 px-1 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m6_9)}</td>
+            <td class="py-3 px-1 text-right text-slate-600 whitespace-nowrap">${formatQty(r.m9_12)}</td>
             <td class="py-3 px-4 text-right font-semibold text-slate-700 whitespace-nowrap">${formatQty(r.m12_plus)}</td>
           </tr>`).join('');
       }
@@ -2792,63 +2792,63 @@ function parseShopntalk(matrix) {
               <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${escapeHTML(r.nama)}</td>
               <td class="py-3 px-4 text-xs font-bold uppercase text-purple-700 whitespace-nowrap">${escapeHTML(r.jabatan || '-')}</td>
               <td class="py-3 px-4 text-right font-bold text-indigo-700 whitespace-nowrap">${formatRupiah(r.salesDp)}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyDp)}">${formatPct1Dec(r.vsLyDp, true)}</span>
               </td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achDp)}">${formatPct1Dec(r.achDp)}</span>
               </td>
               <td class="py-3 px-4 text-right font-bold text-sky-700 whitespace-nowrap">${formatRupiah(r.salesCv)}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyCv)}">${formatPct1Dec(r.vsLyCv, true)}</span>
               </td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achCv)}">${formatPct1Dec(r.achCv)}</span>
               </td>
               <td class="py-3 px-4 text-right font-bold text-amber-700 whitespace-nowrap">${formatRupiah(r.targetSnt)}</td>
               <td class="py-3 px-4 text-right font-bold text-amber-700 whitespace-nowrap">${formatRupiah(r.salesSnt)}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achSnt)}">${formatPct1Dec(r.achSnt)}</span>
               </td>
               <td class="py-3 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatRupiah(r.totalSalesTy)}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(r.vsLyTotal)}">${formatPct1Dec(r.vsLyTotal, true)}</span>
               </td>
-              <td class="py-3 px-3 text-center whitespace-nowrap">
+              <td class="py-3 px-1 text-center whitespace-nowrap">
                 <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(r.achTotal)}">${formatPct1Dec(r.achTotal)}</span>
               </td>
-              <td class="py-3 px-3 text-center whitespace-nowrap font-bold">${formatPct1Dec(sumTotalTy ? (r.salesDp + r.salesCv) / sumTotalTy * 100 : 0)}%</td>
+              <td class="py-3 px-1 text-center whitespace-nowrap font-bold">${formatPct1Dec(sumTotalTy ? (r.salesDp + r.salesCv) / sumTotalTy * 100 : 0)}%</td>
             </tr>`;
         }).join('');
 
         tfoot.innerHTML = `
           <tr>
-            <td colspan="2" class="py-3.5 px-4 text-slate-900 uppercase">TOTAL</td>
-            <td class="py-3.5 px-4 text-right text-indigo-800 whitespace-nowrap">${formatRupiah(sumSalesDp)}</td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td colspan="2" class=" text-slate-900 uppercase">TOTAL</td>
+            <td class=" text-right text-indigo-800 whitespace-nowrap">${formatRupiah(sumSalesDp)}</td>
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(vsLyDpTot)}">${formatPct1Dec(vsLyDpTot, true)}</span>
             </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achDpTot)}">${formatPct1Dec(achDpTot)}</span>
             </td>
-            <td class="py-3.5 px-4 text-right text-sky-800 whitespace-nowrap">${formatRupiah(sumSalesCv)}</td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td class=" text-right text-sky-800 whitespace-nowrap">${formatRupiah(sumSalesCv)}</td>
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(vsLyCvTot)}">${formatPct1Dec(vsLyCvTot, true)}</span>
             </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
             </td>
-            <td class="px-3 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumTargetSnt)}</td>
-            <td class="px-3 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumSalesSnt)}</td>
-            <td class="px-3 py-2 text-right font-bold text-xs whitespace-nowrap ${getAchColorClass(achSntTot)}">${formatPct1Dec(achSntTot)}</td>
-            <td class="py-3.5 px-4 text-right text-slate-900 whitespace-nowrap">${formatRupiah(sumTotalTy)}</td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td class="px-1 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumTargetSnt)}</td>
+            <td class="px-1 py-2 text-right font-bold text-xs text-slate-800 whitespace-nowrap">${formatRupiah(sumSalesSnt)}</td>
+            <td class="px-1 py-2 text-right font-bold text-xs whitespace-nowrap ${getAchColorClass(achSntTot)}">${formatPct1Dec(achSntTot)}</td>
+            <td class=" text-right text-slate-900 whitespace-nowrap">${formatRupiah(sumTotalTy)}</td>
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getSpvPctBadgeClass(growthVal)}">${formatPct1Dec(growthVal, true)}</span>
             </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+            <td class="py-2 px-1 text-center whitespace-nowrap">
               <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-extrabold ${getAchColorClass(achVal)}">${formatPct1Dec(achVal)}</span>
             </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap font-extrabold">100.0%</td>
+            <td class="py-2 px-1 text-center whitespace-nowrap font-extrabold">100.0%</td>
           </tr>`;
       }
 
@@ -3014,11 +3014,11 @@ function parseShopntalk(matrix) {
         const mBtn = document.getElementById(`nav-mob-${t}`);
         if (t === tabId) {
           if (viewEl) viewEl.classList.remove('hidden');
-          if (dBtn) dBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
+          if (dBtn) dBtn.className = 'px-1.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
           if (mBtn) mBtn.className = 'py-2 px-1 rounded-xl text-[11px] font-bold bg-indigo-50 text-indigo-700 text-center transition';
         } else {
           if (viewEl) viewEl.classList.add('hidden');
-          if (dBtn) dBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          if (dBtn) dBtn.className = 'px-1.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
           if (mBtn) mBtn.className = 'py-2 px-1 rounded-xl text-[11px] font-semibold text-slate-600 hover:bg-slate-50 text-center transition';
         }
       });
