@@ -54,6 +54,45 @@ main { padding-top: 8px !important; }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 md:pb-12">
+  <!-- LOGIN GATE -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center;font-family:sans-serif">
+  <div style="background:white;padding:28px;border-radius:16px;width:320px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+    <h2 style="margin:0 0 4px;font-size:22px">MDS LOGIN</h2>
+    <p style="margin:0 0 16px;color:#64748b;font-size:13px">Masukkan ID & Password</p>
+    <input id="loginId" placeholder="ID" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;box-sizing:border-box">
+    <input id="loginPass" type="password" placeholder="Password" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:14px;box-sizing:border-box">
+    <button onclick="doLogin()" style="width:100%;padding:12px;background:#4f46e5;color:white;border:0;border-radius:10px;font-weight:800;cursor:pointer">MASUK</button>
+    <p id="loginErr" style="display:none;color:red;font-size:13px;margin:10px 0 0">ID / Password salah!</p>
+  </div>
+</div>
+
+<script>
+const USERS = {
+  "M006396": "Mandau258!",
+  "M132035": "Mandau258!",
+  "M101839": "Mandau258!",
+  "M062518": "Mandau258!",
+  "M222566": "Mandau258!",
+  "M223010": "Mandau258!",
+  "M002377": "Mandau258!",
+  "M062704": "Mandau@25801"
+};
+if(sessionStorage.getItem("mds_login")==="ok"){
+  document.getElementById("loginGate").style.display="none";
+}
+function doLogin(){
+  const id = document.getElementById("loginId").value.trim();
+  const pw = document.getElementById("loginPass").value;
+  if(USERS[id] && USERS[id]===pw){
+    sessionStorage.setItem("mds_login","ok");
+    document.getElementById("loginGate").style.display="none";
+  } else {
+    document.getElementById("loginErr").style.display="block";
+  }
+}
+document.getElementById("loginPass").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
+</script>
+<!-- END LOGIN GATE -->
 
   <!-- ======================================================================= -->
   <!-- Z-STEP 1 (TOP-LEFT -> TOP-RIGHT): EXECUTIVE HEADER & VIEW NAVIGATION    -->
