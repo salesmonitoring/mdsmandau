@@ -2734,9 +2734,12 @@ function parseShopntalk(matrix) {
       const achBadge = document.getElementById('kpiSpvAchBadge');
       achEl.textContent = formatPct1Dec(achVal, false);
       achBadge.textContent = formatPct1Dec(achVal, false);
-      if (achVal >= 0) {
+      if (achVal >= 110) {
         achEl.className = 'text-xl sm:text-2xl font-extrabold text-emerald-600 tabular-nums';
         achBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+        } else if (achVal > 100) {
+        achEl.className = 'text-xl sm:text-2xl font-extrabold text-amber-600 tabular-nums';
+        achBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
       } else {
         achEl.className = 'text-xl sm:text-2xl font-extrabold text-rose-600 tabular-nums';
         achBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
