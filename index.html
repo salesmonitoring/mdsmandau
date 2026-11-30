@@ -985,6 +985,9 @@ main { padding-top: 8px !important; }
                 <th class="py-3.5 px-3 text-center">vs LY</th>
                 <th class="py-3.5 px-3 text-center">Ach</th>
                 <th class="py-3.5 px-3 text-center">Contribusi</th>
+                <th class="py-3.5 px-3 text-right text-orange-700">TARGET SNT</th>
+                <th class="py-3.5 px-3 text-right text-orange-700">SALES SNT</th>
+                <th class="py-3.5 px-3 text-center">Ach</th>
               </tr>
             </thead>
             <tbody id="spvTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums"></tbody>
@@ -1416,9 +1419,11 @@ function parseShopntalk(matrix) {
         const salesCv = parseNumber(r[7]);
         const targetDp = parseNumber(r[15]);
         const targetCv = parseNumber(r[16]);
+        const targetSnt = parseNumber(r[23]);
+        const salesSnt = parseNumber(r[24]);
+        const achSnt = targetSnt ? salesSnt / targetSnt : 0;
         const salesLyDp = parseNumber(r[17]);
         const salesLyCv = parseNumber(r[18]);
-
         const totalSalesTy = salesDp + salesCv;
         const totalSalesLy = salesLyDp + salesLyCv;
         const totalTarget = targetDp + targetCv;
@@ -1443,7 +1448,10 @@ function parseShopntalk(matrix) {
           totalSalesLy,
           totalTarget,
           ach,
-          growth
+          growth,
+          salesSnt,
+          targetSnt,
+          achSnt
         });
       }
       return out;
