@@ -2886,7 +2886,7 @@ function parseShopntalk(matrix) {
     }
 
     function renderSpvCharts(rows, sumTotalTy, sumTotalTarget, sumTotalLy, achVal, growthVal) {
-      const labels = rows.map(r => r.nama.slice(0, 18));
+      const labels = rows.map(r => (r.nama || r.name || '').slice(0, 18));
 
       const ctx1 = document.getElementById('chartSpvGrouped').getContext('2d');
       if (STATE.charts.spvGrouped) STATE.charts.spvGrouped.destroy();
