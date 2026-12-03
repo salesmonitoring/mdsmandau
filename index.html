@@ -2734,8 +2734,7 @@ function parseShopntalk(matrix) {
 
      const filteredRaw = STATE.masterSpv.filter(r =>
   (selectedNama === 'ALL' || r.nama === selectedNama) &&
-  (!r.isoDate || (r.isoDate >= fromISO && r.isoDate <= toISO) ||
-   (r.isoDate >= lyFromISO && r.isoDate <= lyToISO))
+  (!r.isoDate || (r.isoDate >= fromISO && r.isoDate <= toISO))
 );
 
       const displayRows = calculateSpvRowsForRange(filteredRaw, fromISO, toISO);
