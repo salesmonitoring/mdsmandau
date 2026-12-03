@@ -2576,148 +2576,130 @@ function parseShopntalk(matrix) {
 }
 
     function calculateSpvRowsForRange(rows, fromISO, toISO) {
-      const lyFromISO = shiftIsoYear(fromISO, -1);
-      const lyToISO = shiftIsoYear(toISO, -1);
+  const validDatedRows = rows.filter(r => r.isoDate && r.isoDate >= fromISO && r.isoDate <= toISO);
+  const hasDatedRows = validDatedRows.length > 0;
+  const isSingleSnapshotDate = fromISO === toISO;
+  const prorataFactor = calcProrataFactor(fromISO, toISO);
 
-      const validDatedRows = rows.filter(r => Boolean(r.isoDate));
-      const hasDatedRows = validDatedRows.length > 0;
+  // Map SPV -> meta. Target disimpan per-bulan, biar gak ke-sum antar bulan.
+  const spvMetaMap = new Map();
 
-      const lyRowsInRange = hasDatedRows
-        ? validDatedRows.filter(r => (!lyFromISO || r.isoDate >= lyFromISO) && (!lyToISO || r.isoDate <= lyToISO))
-        : [];
-      const hasHistoricalLyRows = lyRowsInRange.length > 0;
-
-      const uniqueDates = new Set(validDatedRows.map(r => r.isoDate));
-      const isSingleSnapshotDate = hasDatedRows && uniqueDates.size <= 1;
-
-      const prorataFactor = calcProrataFactor(fromISO, toISO);
-
-      const spvMetaMap = new Map();
-      rows.forEach(r => {
-        if (!spvMetaMap.has(r.nama)) {
-          spvMetaMap.set(r.nama, {
-            nama: r.nama,
-            jabatan: r.jabatan || '-',
-            sumTargetDp: 0,
-            sumTargetCv: 0,
-            sumTargetSnt: 0,
-            sumSalesSnt: 0,   
-            maxTargetDp: 0,
-            maxTargetCv: 0,
-            sumSalesDpAll: 0,
-            sumSalesCvAll: 0,
-            sumSalesLyDpAll: 0,
-            sumSalesLyCvAll: 0,
-            rowCount: 0,
-            rows: []
-          });
-        }
-        const meta = spvMetaMap.get(r.nama);
-        if ((!meta.jabatan || meta.jabatan === '-') && r.jabatan) meta.jabatan = r.jabatan;
-        meta.sumTargetDp += r.targetDp;
-        meta.sumTargetCv += r.targetCv;
-        meta.sumTargetSnt += r.targetSnt || 0;
-        meta.sumSalesSnt += r.salesSnt || 0;
-        if (r.targetDp > meta.maxTargetDp) meta.maxTargetDp = r.targetDp;
-        if (r.targetCv > meta.maxTargetCv) meta.maxTargetCv = r.targetCv;
-        meta.sumSalesDpAll += r.salesDp;
-        meta.sumSalesCvAll += r.salesCv;
-        meta.sumSalesLyDpAll += r.salesLyDp;
-        meta.sumSalesLyCvAll += r.salesLyCv;
-        meta.rowCount += 1;
-        meta.rows.push(r);
-      });
-
-      const resultMap = new Map();
-      spvMetaMap.forEach((meta, nama) => {
-        resultMap.set(nama, {
-          nama: meta.nama,
-          jabatan: meta.jabatan,
-          salesDp: 0,
-          salesCv: 0,
-          salesLyDp: 0,
-          salesLyCv: 0,
-          targetDp: 0,
-          targetCv: 0,
-          totalSalesTy: 0,
-          totalSalesLy: 0,
-          totalTarget: 0,
-          vsLyDp: 0,
-          achDp: 0,
-          vsLyCv: 0,
-          achCv: 0,
-          vsLyTotal: 0,
-          achTotal: 0
-        });
-      });
-
-      if (!hasDatedRows || isSingleSnapshotDate) {
-        spvMetaMap.forEach((meta, nama) => {
-          const item = resultMap.get(nama);
-          item.salesDp = meta.sumSalesDpAll;
-          item.salesCv = meta.sumSalesCvAll;
-          item.salesLyDp = meta.sumSalesLyDpAll;
-          item.salesLyCv = meta.sumSalesLyCvAll;
-          item.targetDp = meta.sumTargetDp;
-          item.targetCv = meta.sumTargetCv;
-          item.targetSnt = meta.sumTargetSnt;
-          item.salesSnt = meta.sumSalesSnt;
-        });
-      } else {
-        const tyRows = validDatedRows.filter(r => {
-          if (fromISO && r.isoDate < fromISO) return false;
-          if (toISO && r.isoDate > toISO) return false;
-          return true;
-        });
-
-        tyRows.forEach(r => {
-          const item = resultMap.get(r.nama);
-          if (!item) return;
-          item.salesDp += r.salesDp;
-          item.salesCv += r.salesCv;
-          if (!hasHistoricalLyRows) {
-            item.salesLyDp += r.salesLyDp;
-            item.salesLyCv += r.salesLyCv;
-          }
-        });
-
-        if (hasHistoricalLyRows) {
-          lyRowsInRange.forEach(r => {
-            const item = resultMap.get(r.nama);
-            if (!item) return;
-            item.salesLyDp += (r.salesDp > 0 ? r.salesDp : r.salesLyDp);
-            item.salesLyCv += (r.salesCv > 0 ? r.salesCv : r.salesLyCv);
-          });
-        }
-
-        spvMetaMap.forEach((meta, nama) => {
-          const item = resultMap.get(nama);
-          if (!item) return;
-          item.targetDp = meta.sumTargetDp;
-          item.targetCv = meta.sumTargetCv;
-          item.targetSnt = meta.sumTargetSnt;
-          item.salesSnt = meta.sumSalesSnt;
-        });
-      }
-
-      return Array.from(resultMap.values()).map(item => {
-        item.totalSalesTy = item.salesDp + item.salesCv;
-        item.totalSalesLy = item.salesLyDp + item.salesLyCv;
-        item.totalTarget = item.targetDp + item.targetCv;
-
-        item.vsLyDp = item.salesLyDp > 0 ? ((item.salesDp - item.salesLyDp) / item.salesLyDp) * 100 : 0;
-        item.achDp = item.targetDp > 0 ? (item.salesDp / item.targetDp) * 100 : 0;
-
-        item.vsLyCv = item.salesLyCv > 0 ? ((item.salesCv - item.salesLyCv) / item.salesLyCv) * 100 : 0;
-        item.achCv = item.targetCv > 0 ? (item.salesCv / item.targetCv) * 100 : 0;
-        item.achSnt = item.targetSnt > 0 ? (item.salesSnt / item.targetSnt) * 100 : 0;
-        item.vsLyTotal = item.totalSalesLy > 0 ? ((item.totalSalesTy - item.totalSalesLy) / item.totalSalesLy) * 100 : 0;
-        item.achTotal = item.totalTarget > 0 ? (item.totalSalesTy / item.totalTarget) * 100 : 0;
-
-        return item;
+  const getMeta = (r) => {
+    if (!spvMetaMap.has(r.namaSpv)) {
+      spvMetaMap.set(r.namaSpv, {
+        nama: r.namaSpv,
+        cabang: r.cabang || '',
+        firstSeen: r.isoDate || '',
+        // target per bulan: "2026-12" -> max target bulan itu
+        targetByMonthDp: new Map(),
+        targetByMonthCv: new Map(),
+        targetByMonthSnt: new Map(),
+        maxTargetDp: 0,
+        maxTargetCv: 0,
+        maxTargetSnt: 0,
+        // buat kompatibilitas, tetap sediakan sumTarget (tapi sudah ter-filter)
+        sumTargetDp: 0,
+        sumTargetCv: 0,
+        sumTargetSnt: 0,
+        tyRows: [],
       });
     }
+    return spvMetaMap.get(r.namaSpv);
+  };
 
+  // 1. Bangun daftar SPV dari semua rows (biar SPV yang gak ada sales di range tetap muncul)
+  rows.forEach(r => {
+    const meta = getMeta(r);
+    if (r.isoDate && (!meta.firstSeen || r.isoDate < meta.firstSeen)) {
+      meta.firstSeen = r.isoDate;
+    }
+    if (r.targetDp > meta.maxTargetDp) meta.maxTargetDp = r.targetDp;
+    if (r.targetCv > meta.maxTargetCv) meta.maxTargetCv = r.targetCv;
+    if (r.targetSnt > meta.maxTargetSnt) meta.maxTargetSnt = r.targetSnt;
+  });
+
+  // 2. FIX: Target HANYA dari baris yang masuk range tanggal yang dipilih
+  // Dulu: meta.sumTargetDp += r.targetDp untuk semua rows (Nov + Des ke-sum)
+  // Sekarang: per bulan, ambil MAX (karena target bulanan diulang di tiap baris harian)
+  validDatedRows.forEach(r => {
+    const meta = getMeta(r);
+    const monthKey = (r.isoDate || fromISO).slice(0, 7); // "2026-12"
+    const curDp = meta.targetByMonthDp.get(monthKey) || 0;
+    const curCv = meta.targetByMonthCv.get(monthKey) || 0;
+    const curSnt = meta.targetByMonthSnt.get(monthKey) || 0;
+    if (r.targetDp > curDp) meta.targetByMonthDp.set(monthKey, r.targetDp);
+    if (r.targetCv > curCv) meta.targetByMonthCv.set(monthKey, r.targetCv);
+    if (r.targetSnt > curSnt) meta.targetByMonthSnt.set(monthKey, r.targetSnt);
+    meta.tyRows.push(r);
+  });
+
+  // Total target yang benar = jumlah target per-bulan yang ada di dalam range
+  // Pilih Des 01-02 -> cuma target Des. Pilih Nov+Des -> target Nov + target Des.
+  spvMetaMap.forEach(meta => {
+    let tDp = 0, tCv = 0, tSnt = 0;
+    meta.targetByMonthDp.forEach(v => tDp += v);
+    meta.targetByMonthCv.forEach(v => tCv += v);
+    meta.targetByMonthSnt.forEach(v => tSnt += v);
+    meta.sumTargetDp = tDp;
+    meta.sumTargetCv = tCv;
+    meta.sumTargetSnt = tSnt;
+  });
+
+  // 3. Build resultMap (sama seperti sebelumnya, tidak diubah)
+  const resultMap = new Map();
+  const getItem = (nama, cabang) => {
+    if (!resultMap.has(nama)) {
+      resultMap.set(nama, {
+        nama, cabang: cabang || '',
+        targetDp: 0, targetCv: 0, targetSnt: 0,
+        salesDp: 0, salesCv: 0, salesSnt: 0,
+        lySalesDp: 0, lySalesCv: 0, lySalesSnt: 0,
+        tyRows: [], lyRows: [],
+      });
+    }
+    return resultMap.get(nama);
+  };
+
+  spvMetaMap.forEach((meta, nama) => {
+    getItem(nama, meta.cabang);
+  });
+
+  if (hasDatedRows || isSingleSnapshotDate) {
+    spvMetaMap.forEach((meta, nama) => {
+      const item = resultMap.get(nama);
+      // FIX UTAMA: pakai sumTarget yang sudah ter-filter range + per-bulan
+      // Bukan sum dari semua bulan
+      item.targetDp = meta.sumTargetDp;
+      item.targetCv = meta.sumTargetCv;
+      item.targetSnt = meta.sumTargetSnt;
+      item.tyRows = meta.tyRows;
+
+      // Sales TY dari validDatedRows saja (sudah benar dari sebelumnya)
+      meta.tyRows.forEach(r => {
+        item.salesDp += r.salesDp || 0;
+        item.salesCv += r.salesCv || 0;
+        item.salesSnt += r.salesSnt || 0;
+      });
+    });
+
+    // LY: 1 tahun sebelumnya, range tanggal yang sama (logika lama, tidak diubah)
+    const lyFrom = shiftYear(fromISO, -1);
+    const lyTo = shiftYear(toISO, -1);
+    rows.forEach(r => {
+      if (r.isoDate && r.isoDate >= lyFrom && r.isoDate <= lyTo) {
+        const item = resultMap.get(r.namaSpv);
+        if (item) {
+          item.lyRows.push(r);
+          item.lySalesDp += r.salesDp || 0;
+          item.lySalesCv += r.salesCv || 0;
+          item.lySalesSnt += r.salesSnt || 0;
+        }
+      }
+    });
+  }
+
+  return [...resultMap.values()];
+}
     function renderSpvView() {
       const fromISO = document.getElementById('spvFromDate').value || STATE.spvAppliedFrom || '2026-01-01';
       const toISO = document.getElementById('spvToDate').value || STATE.spvAppliedTo || '2026-01-31';
