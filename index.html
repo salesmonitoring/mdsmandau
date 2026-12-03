@@ -2732,9 +2732,11 @@ function parseShopntalk(matrix) {
       document.getElementById('spvPeriodNote').textContent =
         `Periode TY: ${fromDisp} - ${toDisp} • Periode LY: ${lyFromDisp} - ${lyToDisp} • Target akumulasi sesuai rentang tanggal`;
 
-      const filteredRaw = selectedNama === 'ALL'
-        ? STATE.masterSpv
-        : STATE.masterSpv.filter(r => r.nama === selectedNama);
+     const filteredRaw = STATE.masterSpv.filter(r =>
+  (selectedNama === 'ALL' || r.nama === selectedNama) &&
+  (!r.isoDate || (r.isoDate >= fromISO && r.isoDate <= toISO) ||
+   (r.isoDate >= lyFromISO && r.isoDate <= lyToISO))
+);
 
       const displayRows = calculateSpvRowsForRange(filteredRaw, fromISO, toISO);
 
