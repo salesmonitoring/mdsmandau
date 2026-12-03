@@ -2615,7 +2615,7 @@ function parseShopntalk(matrix) {
         }
         const meta = spvMetaMap.get(r.nama);
         if ((!meta.jabatan || meta.jabatan === '-') && r.jabatan) meta.jabatan = r.jabatan;
-        const rawTgl = r.tanggal ?? r.date ?? r.tgl ?? r.TANGGAL ?? r.dateKey ?? r.tglStr ?? '';
+        const rawTgl = r.isoDate ?? r.tanggal ?? r.date ?? r.tgl ?? '';
         const tglStr = rawTgl instanceof Date ? rawTgl.toISOString().slice(0,10) : String(rawTgl).slice(0,10);
         const tglKey = tglStr + '|' + r.targetDp + '|' + r.targetCv + '|' + r.targetSnt;
          if (!meta.seenTargetDates.has(tglKey)) {
