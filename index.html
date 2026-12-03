@@ -2683,8 +2683,8 @@ function parseShopntalk(matrix) {
     });
 
     // LY: 1 tahun sebelumnya, range tanggal yang sama (logika lama, tidak diubah)
-    const lyFrom = shiftYear(fromISO, -1);
-    const lyTo = shiftYear(toISO, -1);
+    const lyFrom = (parseInt(fromISO.slice(0,4)) - 1) + fromISO.slice(4);
+    const lyTo = (parseInt(toISO.slice(0,4)) - 1) + toISO.slice(4);
     rows.forEach(r => {
       if (r.isoDate && r.isoDate >= lyFrom && r.isoDate <= lyTo) {
         const item = resultMap.get(r.namaSpv);
