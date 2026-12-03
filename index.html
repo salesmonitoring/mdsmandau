@@ -2184,7 +2184,14 @@ function parseShopntalk(matrix) {
 
       const totSales = rows.reduce((s, r) => s + r.sales, 0);
       const totQty = rows.reduce((s, r) => s + r.qty, 0);
-      const totTarget = rows.reduce((s, r) => s + r.target, 0);
+       // FIX: Total Target hitung 1x per SPG aja, bukan per barcode
+        const targetPerNama = new Map();
+        rows.forEach(r => {
+         if (!targetPerNama.has(r.nama) || r.target > targetPerNama.get(r.nama)) {
+           targetPerNama.set(r.nama, r.target);
+            }
+        });
+      const totTarget = Array.from(targetPerNama.values()).reduce((s, v) => s + v, 0);
       const activeCount = rows.length;
       const avgSalesSpg = activeCount > 0 ? Math.round(totSales / activeCount) : 0;
       const avgPricePc = totQty > 0 ? Math.round(totSales / totQty) : 0;
