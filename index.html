@@ -54,10 +54,7 @@ main { padding-top: 8px !important; }
     @media (pointer:coarse){
   table th, table td{ font-size:8px !important; padding:2px 2px !important; white-space:normal !important; }
 }
-    tfoot td{ white-space:normal !important; font-size:11px !important; }
-    @media (pointer:fine){
-  table th, table td{ font-size:11px !important; }
-}
+    tfoot td{ white-space:normal !important; font-size:8px !important; }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 md:pb-12">
@@ -2342,7 +2339,7 @@ function parseShopntalk(matrix) {
       const sourceRows = Array.isArray(STATE.shopntalk) ? STATE.shopntalk : [];
 
       const filteredRows = sourceRows.filter(r => {
-        const d = r.isoDate || r.tanggal || '';
+        const d = r.isoDate || '';
         if (fromISO && d && d < fromISO) return false;
         if (toISO && d && d > toISO) return false;
         if (selectedBarcode && selectedBarcode !== 'ALL' && String(r.barcode) !== String(selectedBarcode)) return false;
@@ -2609,21 +2606,14 @@ function parseShopntalk(matrix) {
             sumSalesLyDpAll: 0,
             sumSalesLyCvAll: 0,
             rowCount: 0,
-            rows: [],
-            seenTargetDates: new Set()
+            rows: []
           });
         }
         const meta = spvMetaMap.get(r.nama);
         if ((!meta.jabatan || meta.jabatan === '-') && r.jabatan) meta.jabatan = r.jabatan;
-        const rawTgl = r.isoDate ?? r.tanggal ?? r.date ?? r.tgl ?? '';
-        const tglStr = rawTgl instanceof Date ? rawTgl.toISOString().slice(0,10) : String(rawTgl).slice(0,10);
-        const tglKey = tglStr + '|' + r.targetDp + '|' + r.targetCv + '|' + r.targetSnt;
-         if (!meta.seenTargetDates.has(tglKey)) {
-            meta.seenTargetDates.add(tglKey);
-            meta.sumTargetDp += r.targetDp;
-            meta.sumTargetCv += r.targetCv;
-            meta.sumTargetSnt += r.targetSnt || 0;
-           }
+        meta.sumTargetDp += r.targetDp;
+        meta.sumTargetCv += r.targetCv;
+        meta.sumTargetSnt += r.targetSnt || 0;
         meta.sumSalesSnt += r.salesSnt || 0;
         if (r.targetDp > meta.maxTargetDp) meta.maxTargetDp = r.targetDp;
         if (r.targetCv > meta.maxTargetCv) meta.maxTargetCv = r.targetCv;
