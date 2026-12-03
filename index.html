@@ -2342,7 +2342,7 @@ function parseShopntalk(matrix) {
       const sourceRows = Array.isArray(STATE.shopntalk) ? STATE.shopntalk : [];
 
       const filteredRows = sourceRows.filter(r => {
-        const d = r.isoDate || '';
+        const d = r.isoDate || r.tanggal || '';
         if (fromISO && d && d < fromISO) return false;
         if (toISO && d && d > toISO) return false;
         if (selectedBarcode && selectedBarcode !== 'ALL' && String(r.barcode) !== String(selectedBarcode)) return false;
