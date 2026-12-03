@@ -2609,14 +2609,19 @@ function parseShopntalk(matrix) {
             sumSalesLyDpAll: 0,
             sumSalesLyCvAll: 0,
             rowCount: 0,
-            rows: []
+            rows: [],
+            seenTargetDates: new Set()
           });
         }
         const meta = spvMetaMap.get(r.nama);
         if ((!meta.jabatan || meta.jabatan === '-') && r.jabatan) meta.jabatan = r.jabatan;
-        meta.sumTargetDp += r.targetDp;
-        meta.sumTargetCv += r.targetCv;
-        meta.sumTargetSnt += r.targetSnt || 0;
+       const tglKey = r.tanggal || r.date || r.tgl || '';
+         if (!meta.seenTargetDates.has(tglKey)) {
+            meta.seenTargetDates.add(tglKey);
+            meta.sumTargetDp += r.targetDp;
+            meta.sumTargetCv += r.targetCv;
+            meta.sumTargetSnt += r.targetSnt || 0;
+           }
         meta.sumSalesSnt += r.salesSnt || 0;
         if (r.targetDp > meta.maxTargetDp) meta.maxTargetDp = r.targetDp;
         if (r.targetCv > meta.maxTargetCv) meta.maxTargetCv = r.targetCv;
