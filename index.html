@@ -1408,7 +1408,7 @@ function parseShopntalk(matrix) {
     const target = parseNumber(r[6]);
     const jabatan = String(r[7] ?? '').trim();
     out.push({
-      tanggal: isoDate, date: dt,
+      tanggal: isoDate, isoDate: isoDate, date: dt,
       barcode, nama,
       netSales, sales: netSales,
       trx, qty, netQty: qty, target, jabatan,
