@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1600">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MDS Mandau City - Monitoring Sales &amp; Inventory</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,11 +39,11 @@ table {
   width: 100% !important;
   min-width: 0 !important;
   table-layout: auto !important;
-  font-size: 8px !important;
+  font-size: 11px !important;
 }
 th, td {
-  padding: 2px 2px !important;
-  white-space: normal !important;
+  padding: 5px 3px !important;
+  white-space: nowrap !important;
 }
 th:nth-child(2), td:nth-child(2) {
   white-space: normal !important;
@@ -51,10 +51,6 @@ th:nth-child(2), td:nth-child(2) {
 }
 header > div { padding-top: 6px !important; padding-bottom: 6px !important; }
 main { padding-top: 8px !important; }
-    @media (pointer:coarse){
-  table th, table td{ font-size:8px !important; padding:2px 2px !important; white-space:normal !important; }
-}
-    tfoot td{ white-space:normal !important; font-size:8px !important; }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 md:pb-12">
@@ -965,7 +961,7 @@ document.getElementById("loginPass").addEventListener("keydown",function(e){ if(
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
           <div class="mb-3">
-            <h3 class="text-base font-bold text-slate-900">Daily Sales Trend by SPV</h3>
+            <h3 class="text-base font-bold text-slate-900">Sales TY DP vs Sales TY CV</h3>
           </div>
           <div class="relative h-72 w-full">
             <canvas id="chartSpvGrouped"></canvas>
