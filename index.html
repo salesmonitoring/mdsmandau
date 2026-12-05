@@ -2876,22 +2876,23 @@ function parseShopntalk(matrix) {
         }).join('');
 
         tfoot.innerHTML = `
-          <tr style="font-size:18px !important;">
-            <td colspan="2" class=" text-slate-900 uppercase">TOTAL</td>
-            <td class=" text-right text-indigo-800 whitespace-nowrap">${formatRupiah(sumSalesDp)}</td>
-          <td class="py-2 px-2 text-center whitespace-nowrap">
-          <span class="... text-sm font-extrabold ...">
-            </td>
-            <td class="py-2 px-2 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-sm font-extrabold ${getAchColorClass(achDpTot)}">${formatPct1Dec(achDpTot)}</span>
-            </td>
-            <td class=" text-right text-sky-800 whitespace-nowrap">${formatRupiah(sumSalesCv)}</td>
-            <td class="py-2 px-2 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-sm font-extrabold ${getSpvPctBadgeClass(vsLyCvTot)}">${formatPct1Dec(vsLyCvTot, true)}</span>
-            </td>
-            <td class="py-2 px-2 text-center whitespace-nowrap">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-sm font-extrabold ${getAchColorClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
-            </td>
+         <tr style="font-size:18px !important;">
+  <td colspan="2" class="text-slate-900 uppercase">TOTAL</td>
+  <td class="text-right text-indigo-800 whitespace-nowrap">${formatRupiah(sumSalesDp)}</td>
+  <td class="py-2 px-2 text-center whitespace-nowrap">
+    <span class="inline-flex px-2 py-0.5 rounded-full text-lg font-extrabold ${getSpvPctBadgeClass(vsLyDpTot)}">${formatPct1Dec(vsLyDpTot, true)}</span>
+  </td>
+  <td class="py-2 px-2 text-center whitespace-nowrap">
+    <span class="inline-flex px-2 py-0.5 rounded-full text-lg font-extrabold ${getAchColorClass(achDpTot)}">${formatPct1Dec(achDpTot)}</span>
+  </td>
+  <td class="text-right text-sky-800 whitespace-nowrap">${formatRupiah(sumSalesCv)}</td>
+  <td class="py-2 px-2 text-center whitespace-nowrap">
+    <span class="inline-flex px-2 py-0.5 rounded-full text-lg font-extrabold ${getSpvPctBadgeClass(vsLyCvTot)}">${formatPct1Dec(vsLyCvTot, true)}</span>
+  </td>
+  <td class="py-2 px-2 text-center whitespace-nowrap">
+    <span class="inline-flex px-2 py-0.5 rounded-full text-lg font-extrabold ${getAchColorClass(achCvTot)}">${formatPct1Dec(achCvTot)}</span>
+  </td>
+</tr>
             <td class="px-2 py-2 text-right font-bold text-sm text-slate-800 whitespace-nowrap">${formatRupiah(sumTargetSnt)}</td>
             <td class="px-2 py-2 text-right font-bold text-sm text-slate-800 whitespace-nowrap">${formatRupiah(sumSalesSnt)}</td>
             <td class="px-2 py-2 text-right font-bold text-sm whitespace-nowrap ${getAchColorClass(achSntTot)}">${formatPct1Dec(achSntTot)}</td>
