@@ -31,65 +31,7 @@
     input[type="date"] { min-height: 44px; }
   </style>
   <style>
-   /* KHUSUS HP - Tabel SPV muat 1 layar */
-@media (max-width: 768px) {
-  html, body{
-    overflow-x: hidden !important;
-  }
-  .tabel-spv-wrapper{
-   overflow: visible !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-  .tabel-spv-wrapper table{
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    table-layout: fixed !important;
-    border-collapse: collapse !important;
-  }
-  .tabel-spv-wrapper th{
-    font-size: 8px !important;
-    padding: 4px 0px !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
-  .tabel-spv-wrapper td{
-    font-size: 7px !important;
-    padding: 3px 0px !important;
-    white-space: normal !important;
-    word-break: break-all !important;
-    text-align: center !important;
-    line-height: 1.2 !important;
-    box-sizing: border-box !important;
-  }
-  /* Lebar baru, Ach dilebarin */
-    .tabel-spv-wrapper th:nth-child(1),
-  .tabel-spv-wrapper td:nth-child(1){ width: 5% !important; }
-  .tabel-spv-wrapper th:nth-child(2),
-  .tabel-spv-wrapper td:nth-child(2){ width: 26% !important; }
-  .tabel-spv-wrapper th:nth-child(3),
-  .tabel-spv-wrapper td:nth-child(3){ width: 16% !important; }
-  .tabel-spv-wrapper th:nth-child(4),
-  .tabel-spv-wrapper td:nth-child(4){ width: 20% !important; }
-    .tabel-spv-wrapper th:nth-child(5),
-  .tabel-spv-wrapper td:nth-child(5){ width: 33% !important; font-size: 6px !important; }
-  .tabel-spv-wrapper table tr.tabel-spv-total td{
-    font-size: 7px !important;
-    padding: 3px 0px !important;
-    line-height: 1.2 !important;
-    white-space: normal !important;
-    word-break: break-all !important;
-    box-sizing: border-box !important;
-  }
-}
-}  .overflow-x-auto, .overflow-x-scroll {
+.overflow-x-auto, .overflow-x-scroll {
   overflow: visible !important;
   overflow-x: visible !important;
 }
@@ -138,7 +80,7 @@ const USERS = {
   "M223010": "Mandau258!",
   "M002377": "Mandau258!",
   "M116062": "Mandau258!",
-  "M062704": "123"
+  "M062704": "Mandau@25801"
 };
 if(sessionStorage.getItem("mds_login")==="ok"){
   document.getElementById("loginGate").style.display="none";
@@ -1071,7 +1013,7 @@ document.getElementById("loginPass").addEventListener("keydown",function(e){ if(
           </button>
         </div>
 
-        <div class="w-full overflow-visible tabel-spv-wrapper">
+        <div class="w-full overflow-visible">
           <table class="w-full text-left border-collapse text-[9px]">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[9px] font-bold text-slate-500 uppercase tracking-wider select-none">
@@ -2934,7 +2876,7 @@ function parseShopntalk(matrix) {
         }).join('');
 
         tfoot.innerHTML = `
-        <tr class="bg-indigo-50/70 border-t-2 border-indigo-200 tabel-spv-total">
+        <tr class="bg-indigo-50/70 border-t-2 border-indigo-200">
   <td colspan="2" style="font-size:12.5px !important; font-weight:800;" class="py-2 px-1 text-slate-900 uppercase">TOTAL</td>
   <td style="font-size:12.5px !important; font-weight:800;" class="py-2 px-1 text-right text-indigo-800 whitespace-nowrap">${formatRupiah(sumSalesDp)}</td>
   <td class="py-2 px-1 text-center whitespace-nowrap">
